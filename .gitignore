@@ -39,3 +39,6 @@ build/
 
 # ===== Claude Code 개인 설정 =====
 .claude/settings.local.json
+
+# ===== 동료 공유용 단일 HTML (project/에서 다시 생성 가능) =====
+share/
