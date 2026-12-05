@@ -231,31 +231,6 @@ button { cursor: pointer; }
 .step-desc { font-size: .88rem; color: var(--ink-muted); margin-bottom: 14px; }
 .step-meta { display: flex; flex-wrap: wrap; gap: 6px; }
 
-/* 시장 규모 */
-.market-grid { display: grid; gap: 16px; }
-.market-card {
-  background: var(--surface); border-radius: var(--radius); padding: 24px 22px;
-  box-shadow: var(--shadow); border-top: 4px solid var(--indigo);
-}
-.market-card.sam { border-top-color: #8A8DFF; }
-.market-card.som { border-top-color: var(--green); }
-.market-tag { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-.market-tag strong { font-size: 1.15rem; font-weight: 900; letter-spacing: .02em; }
-.market-tag span { font-size: .72rem; color: var(--ink-muted); text-align: right; }
-.market-value { font-size: 1.8rem; font-weight: 900; letter-spacing: -.03em; line-height: 1.2; color: var(--indigo); }
-.market-card.som .market-value { color: var(--green-dk); }
-.market-value-label { font-size: .76rem; color: var(--ink-muted); margin-bottom: 14px; }
-.market-revenue { background: var(--bg); border-radius: var(--radius-sm); padding: 10px 12px; font-size: .84rem; margin-bottom: 14px; }
-.market-revenue b { color: var(--ink); }
-.market-list { list-style: none; font-size: .82rem; color: var(--ink-mid); }
-.market-list li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
-.market-list li:last-child { border: none; }
-.market-list li span:first-child { color: var(--ink-muted); }
-.market-list li span:last-child { font-weight: 700; text-align: right; }
-.market-formula { margin-top: 12px; font-size: .74rem; color: var(--ink-muted); background: var(--indigo-lt); border-radius: var(--radius-sm); padding: 8px 10px; }
-.market-foot { font-size: .76rem; color: var(--ink-muted); margin-top: 16px; text-align: center; }
-
-
 /* 페인 포인트 */
 .pain-grid { display: grid; gap: 16px; }
 .pain-card {
@@ -269,9 +244,6 @@ button { cursor: pointer; }
 .pain-card:nth-child(1) .pain-icon { background: var(--red-lt); }
 .pain-card:nth-child(2) .pain-icon { background: var(--amber-lt); }
 .pain-card:nth-child(3) .pain-icon { background: var(--indigo-lt); }
-.pain-stars { color: var(--amber); font-size: .9rem; letter-spacing: 1px; white-space: nowrap; }
-.pain-stars small { display: block; color: var(--ink-muted); font-size: .64rem; text-align: right; letter-spacing: 0; }
-.pain-label { font-size: .74rem; font-weight: 700; color: var(--ink-muted); }
 .pain-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 12px; }
 .pain-quote {
   font-size: .95rem; font-weight: 700; color: var(--ink);
@@ -281,33 +253,6 @@ button { cursor: pointer; }
 .pain-list { list-style: none; font-size: .84rem; color: var(--ink-mid); display: grid; gap: 8px; }
 .pain-list li { position: relative; padding-left: 16px; }
 .pain-list li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-muted); opacity: .5; }
-
-/* 경쟁사 비교 표 */
-.table-wrap {
-  background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
-  overflow-x: auto; -webkit-overflow-scrolling: touch;
-  border: 1px solid var(--line-soft);
-}
-.table-hint { font-size: .74rem; color: var(--ink-muted); margin-bottom: 8px; }
-.compare-table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: .84rem; }
-.compare-table th, .compare-table td { padding: 14px 12px; text-align: center; border-bottom: 1px solid var(--line-soft); white-space: nowrap; }
-.compare-table thead th { font-size: .8rem; font-weight: 800; color: var(--ink-mid); background: #FAFAFB; }
-.compare-table tbody th { text-align: left; font-weight: 700; color: var(--ink); position: sticky; left: 0; background: var(--surface); z-index: 1; }
-.compare-table thead th:first-child { position: sticky; left: 0; z-index: 2; text-align: left; }
-.compare-table .us { background: var(--indigo-lt); color: var(--indigo); font-weight: 800; }
-.compare-table thead .us { background: var(--indigo); color: #fff; }
-.compare-table tbody tr:last-child th, .compare-table tbody tr:last-child td { border-bottom: none; }
-.compare-table tbody tr:hover td:not(.us), .compare-table tbody tr:hover th { background: #FAFAFB; }
-.mark { display: inline-flex; align-items: center; gap: 4px; }
-.mark-y { color: var(--green-dk); font-weight: 700; }
-.mark-n { color: var(--red); font-weight: 700; }
-.mark-m { color: var(--amber-dk); font-weight: 700; }
-
-.diff-grid { display: grid; gap: 12px; margin-top: 24px; }
-.diff-card { background: var(--surface); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
-.diff-card b { display: block; font-size: .95rem; margin-bottom: 4px; }
-.diff-card b span { color: var(--indigo); margin-right: 6px; }
-.diff-card p { font-size: .82rem; color: var(--ink-muted); }
 
 /* 하단 CTA */
 .cta-band { padding: 56px 0 64px; }
@@ -629,10 +574,7 @@ button { cursor: pointer; }
     display: flex; align-items: center; justify-content: center; font-size: .85rem; font-weight: 800; z-index: 2;
     box-shadow: 0 4px 10px rgba(91,95,255,.3);
   }
-  .market-grid { grid-template-columns: repeat(3, 1fr); }
   .pain-grid { grid-template-columns: repeat(3, 1fr); }
-  .diff-grid { grid-template-columns: repeat(3, 1fr); }
-  .table-hint { display: none; }
   .cta-box { padding: 56px 40px; }
   .cta-box h2 { font-size: 2rem; }
   .cta-actions { flex-direction: row; justify-content: center; max-width: none; }
