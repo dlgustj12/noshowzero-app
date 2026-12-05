@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>보증금 결제 — 노쇼제로</title>
+  <meta name="theme-color" content="#5B5FFF">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="join">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo" aria-label="노쇼제로 홈">
+      <img src="assets/logo.svg" alt="" width="28" height="28">
+      노쇼제로 <small>NoShowZero</small>
+    </a>
+    <nav class="nav" aria-label="서비스 메뉴">
+      <a class="nav-link" href="create.html">모임 개설</a>
+      <a class="nav-link" href="join.html" data-keep-query aria-current="page">참여자 결제</a>
+      <a class="nav-link" href="checkin.html" data-keep-query>QR 체크인</a>
+    </nav>
+    <a href="create.html" class="btn btn-secondary btn-sm">내 약속 만들기</a>
+  </div>
+</header>
+
+<main class="app-main">
+  <div class="container app-container">
+    <nav class="flow-tabs" aria-label="진행 단계">
+      <a class="flow-tab" href="create.html"><span class="ft-icon">➕</span>만들기</a>
+      <a class="flow-tab" href="join.html" data-keep-query aria-current="page"><span class="ft-icon">💳</span>결제</a>
+      <a class="flow-tab" href="checkin.html" data-keep-query><span class="ft-icon">📲</span>QR 체크인</a>
+    </nav>
+
+    <div class="notice" id="demo-notice" hidden>
+      <span>💡</span>
+      <span>공유받은 링크 정보가 없어 <b>예시 모임</b>을 보여드리고 있어요. <a href="create.html">직접 약속 만들기</a></span>
+    </div>
+
+    <!-- 상태 A: 결제 전 -->
+    <section class="state is-active" id="state-pay" aria-labelledby="meet-name">
+      <article class="meet-hero">
+        <div class="meet-brand">🔗 <span id="host-invite">김지수님이 약속에 초대했어요</span></div>
+        <h1 class="meet-name" id="meet-name">토익 스터디 6기</h1>
+        <ul class="meet-meta">
+          <li><span class="mi">📅</span><span><small>일시</small><b id="meet-when">토요일 오전 10:00</b></span></li>
+          <li><span class="mi">📍</span><span><small>장소</small><b id="meet-place">강남 스터디카페 2호점</b></span></li>
+          <li><span class="mi">👤</span><span><small>주최자</small><b id="meet-host">김지수</b></span></li>
+          <li><span class="mi">👥</span><span><small>참여 인원</small><b id="meet-count">6명</b></span></li>
+        </ul>
+      </article>
+
+      <div class="deposit-card">
+        <div class="deposit-label">약속 보증금</div>
+        <div class="deposit-amount num"><span id="deposit-amount">3,000</span><small>원</small></div>
+        <span class="deposit-pill">당일 QR 스캔 시 100% 환급</span>
+      </div>
+
+      <div class="card">
+        <div class="info-row"><span class="info-key">납부 현황</span><span class="info-val num" id="paid-status">5 / 6명 납부</span></div>
+        <div class="progress" aria-hidden="true"><div class="progress-fill" id="paid-bar" style="width:83%"></div></div>
+        <div class="info-row" style="margin-top:6px"><span class="info-key">노쇼 1명 발생 시 내가 받는 금액</span><span class="info-val num" style="color:var(--green-dk)" id="max-refund">+3,600원</span></div>
+      </div>
+
+      <ul class="check-list">
+        <li><span>약속 장소에서 QR을 찍으면 <b id="cl-deposit">3,000원</b> 전액 즉시 환급</span></li>
+        <li><span>노쇼 발생 시 해당 보증금이 참석자에게 자동 분배</span></li>
+      </ul>
+
+      <button type="button" class="btn btn-kakao btn-block btn-lg" id="pay-btn">
+        <span id="pay-label">카카오페이로 3,000원 결제하기</span>
+      </button>
+      <p class="pay-note">⚡ <b>앱 설치 불필요 · 30초 이내 완료</b></p>
+    </section>
+
+    <!-- 상태 B: 결제 완료 -->
+    <section class="state" id="state-done" aria-live="polite">
+      <div class="done-head">
+        <div class="done-icon">✅</div>
+        <h1 class="done-title">보증금 납부 완료!</h1>
+        <p class="done-desc">약속 당일 QR을 스캔하면<br><b id="done-deposit">3,000원</b>이 즉시 돌아와요</p>
+      </div>
+
+      <div class="reminder">
+        <div class="reminder-meta">🔔 노쇼제로 · 약속 D-1 리마인더 미리보기</div>
+        <div class="reminder-title" id="rm-title">내일 토익 스터디 6기가 있어요!</div>
+        <div class="reminder-body" id="rm-body">토요일 오전 10:00 · 강남 스터디카페 2호점<br>보증금 3,000원이 걸려 있어요 🏃</div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">내 보증금 현황</h2>
+        <div class="info-row"><span class="info-key">납부한 보증금</span><span class="info-val num" id="my-paid">3,000원</span></div>
+        <div class="info-row"><span class="info-key">QR 체크인 후 환급</span><span class="info-val num" style="color:var(--green-dk)" id="my-refund">+3,000원</span></div>
+        <div class="info-row"><span class="info-key">노쇼 1명 발생 시</span><span class="info-val num" style="color:var(--green-dk)" id="my-max">+3,600원</span></div>
+      </div>
+
+      <a href="checkin.html" data-keep-query class="btn btn-primary btn-block btn-lg">QR 체크인 화면으로 이동하기 📲</a>
+      <button type="button" class="btn btn-secondary btn-block" id="share-btn" style="margin-top:8px">링크 복사해서 친구에게 공유하기</button>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon" id="toast-icon">✅</span><span id="toast-msg"></span></div>
+<script src="js/main.js"></script>
+</body>
+</html>

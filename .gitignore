@@ -1,0 +1,41 @@
+# ===== 민감 정보 (절대 커밋 금지) =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+credentials*.json
+config.local.*
+*.secret
+
+# ===== OS 파일 =====
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# ===== 에디터 / IDE =====
+.vscode/
+.idea/
+*.swp
+*~
+
+# ===== Node (나중에 npm 도구를 쓸 경우 대비) =====
+node_modules/
+npm-debug.log*
+yarn-error.log*
+dist/
+build/
+.cache/
+
+# ===== 로그 / 임시 파일 =====
+*.log
+*.tmp
+*.bak
+
+# ===== Claude Code 개인 설정 =====
+.claude/settings.local.json

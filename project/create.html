@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>새 약속 만들기 — 노쇼제로</title>
+  <meta name="theme-color" content="#5B5FFF">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="create">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo" aria-label="노쇼제로 홈">
+      <img src="assets/logo.svg" alt="" width="28" height="28">
+      노쇼제로 <small>NoShowZero</small>
+    </a>
+    <nav class="nav" aria-label="서비스 메뉴">
+      <a class="nav-link" href="create.html" aria-current="page">모임 개설</a>
+      <a class="nav-link" href="join.html" data-keep-query>참여자 결제</a>
+      <a class="nav-link" href="checkin.html" data-keep-query>QR 체크인</a>
+    </nav>
+    <a href="index.html" class="btn btn-secondary btn-sm">서비스 소개</a>
+  </div>
+</header>
+
+<main class="app-main">
+  <div class="container app-container wide">
+    <div class="page-head">
+      <a href="index.html" class="back">← 홈으로 돌아가기</a>
+      <h1 class="page-title">새 약속 만들기</h1>
+      <p class="page-sub">2분이면 충분해요. 링크를 만들어 단톡방에 공유하세요.</p>
+    </div>
+
+    <nav class="flow-tabs" aria-label="진행 단계">
+      <a class="flow-tab" href="create.html" aria-current="page"><span class="ft-icon">➕</span>만들기</a>
+      <a class="flow-tab" href="join.html" data-keep-query><span class="ft-icon">💳</span>결제</a>
+      <a class="flow-tab" href="checkin.html" data-keep-query><span class="ft-icon">📲</span>QR 체크인</a>
+    </nav>
+
+    <div class="two-col">
+      <!-- 폼 -->
+      <div>
+        <form class="card" id="create-form" novalidate>
+          <h2 class="card-title">약속 정보</h2>
+
+          <div class="field" data-field="name">
+            <label for="f-name">모임 이름<span class="req">*</span></label>
+            <input class="input" id="f-name" name="name" type="text" maxlength="30" placeholder="예: 토익 스터디 7기" value="토익 스터디 7기" autocomplete="off">
+            <p class="field-error">모임 이름을 입력해 주세요.</p>
+          </div>
+
+          <div class="field" data-field="host">
+            <label for="f-host">주최자 이름<span class="req">*</span></label>
+            <input class="input" id="f-host" name="host" type="text" maxlength="12" placeholder="예: 김지수" value="김지수" autocomplete="name">
+            <p class="field-error">주최자 이름을 입력해 주세요. 참여자 결제 화면에 표시돼요.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field" data-field="date">
+              <label for="f-date">날짜<span class="req">*</span></label>
+              <input class="input" id="f-date" name="date" type="date">
+              <p class="field-error">날짜를 선택해 주세요.</p>
+            </div>
+            <div class="field" data-field="time">
+              <label for="f-time">시간<span class="req">*</span></label>
+              <input class="input" id="f-time" name="time" type="time" value="10:00">
+              <p class="field-error">시간을 선택해 주세요.</p>
+            </div>
+          </div>
+
+          <div class="field" data-field="place">
+            <label for="f-place">장소<span class="req">*</span></label>
+            <input class="input" id="f-place" name="place" type="text" maxlength="40" placeholder="예: 강남 스터디카페 2호점" value="강남 스터디카페 2호점">
+            <p class="field-error">모임 장소를 입력해 주세요.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field" data-field="count">
+              <label for="f-count">인원 수 (주최자 포함)<span class="req">*</span></label>
+              <div class="stepper">
+                <button type="button" data-step="-1" aria-label="인원 1명 줄이기">−</button>
+                <input id="f-count" name="count" type="number" inputmode="numeric" min="2" max="30" value="6" aria-describedby="count-hint">
+                <button type="button" data-step="1" aria-label="인원 1명 늘리기">＋</button>
+              </div>
+              <p class="field-hint" id="count-hint">2~30명</p>
+              <p class="field-error">인원은 2명 이상 30명 이하로 입력해 주세요.</p>
+            </div>
+            <div class="field" data-field="deposit">
+              <label for="f-deposit">보증금<span class="req">*</span></label>
+              <div class="input-suffix">
+                <input class="input num" id="f-deposit" name="deposit" type="number" inputmode="numeric" min="1000" max="50000" step="500" value="3000">
+                <span>원</span>
+              </div>
+              <p class="field-error">보증금은 1,000원 ~ 50,000원 사이로 입력해 주세요.</p>
+            </div>
+          </div>
+          <div class="chips" role="group" aria-label="보증금 빠른 선택">
+            <button type="button" class="chip" data-deposit="1000">1,000원</button>
+            <button type="button" class="chip" data-deposit="3000">3,000원</button>
+            <button type="button" class="chip" data-deposit="5000">5,000원</button>
+            <button type="button" class="chip" data-deposit="10000">10,000원</button>
+          </div>
+
+          <!-- 실시간 계산기 -->
+          <div class="calc-box" id="calc-box" style="margin-top:18px" aria-live="polite">
+            <div class="calc-row"><span>1인 보증금</span><strong class="num" id="calc-deposit">3,000원</strong></div>
+            <div class="calc-row"><span>총 예치 금액</span><strong class="num" id="calc-total">18,000원</strong></div>
+            <div class="calc-highlight">
+              <span>노쇼 1명 발생 시<br>참석자 1인당 환급액</span>
+              <strong class="num" id="calc-refund">+600원</strong>
+            </div>
+            <p class="calc-note" id="calc-note">QR 체크인 시 보증금 3,000원 전액 환급 + 노쇼 분배 600원 = 총 3,600원</p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="create-btn" style="margin-top:18px">카톡 공유 링크 생성하기</button>
+          <p class="field-hint" style="text-align:center">링크가 생성되면 자동으로 클립보드에 복사돼요.</p>
+        </form>
+
+        <!-- 링크 생성 결과 -->
+        <section class="card link-result" id="link-result" aria-live="polite">
+          <h2 class="card-title">✅ 약속 링크가 생성됐어요</h2>
+          <label class="field-label" for="link-url">공유 링크</label>
+          <div class="link-box">
+            <input class="input" id="link-url" type="text" readonly>
+          </div>
+          <div class="link-actions">
+            <button type="button" class="btn btn-outline" id="copy-again">링크 다시 복사하기</button>
+            <a class="btn btn-secondary" id="open-join" href="join.html">참여자 화면 보기</a>
+          </div>
+          <a class="btn btn-primary btn-block" id="open-checkin" href="checkin.html" style="margin-top:8px">모임 당일 QR 체크인 열기 →</a>
+        </section>
+      </div>
+
+      <!-- 사이드: 공유 미리보기 -->
+      <aside class="sticky-side">
+        <div class="card">
+          <h2 class="card-title">단톡방에 이렇게 보여요 <span class="card-sub">실시간 미리보기</span></h2>
+          <div class="kakao-preview">
+            <div class="kakao-room" id="pv-room">카카오톡 단톡방 · 토익 스터디 7기</div>
+            <div class="mock-bubble-row">
+              <div class="mock-avatar" id="pv-avatar">지수</div>
+              <div class="mock-bubble">
+                <span id="pv-msg">이번 모임 보증금 3,000원 걸어뒀어요! 아래 링크 눌러서 결제해 주세요 🙏</span>
+                <div class="mock-link">
+                  <b>노쇼제로 — 보증금 결제</b>
+                  <small id="pv-meta">토익 스터디 7기 · 강남 스터디카페 2호점</small>
+                  <div class="mock-cta">탭해서 결제하기 →</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card side-only-desktop">
+          <h2 class="card-title">이후 진행 순서</h2>
+          <ol class="mini-list">
+            <li><b>1</b><span>참여자가 링크 클릭 → 카카오페이로 보증금 결제 (30초 이내)</span></li>
+            <li><b>2</b><span>D-1·당일 오전 자동 리마인더 발송</span></li>
+            <li><b>3</b><span>현장에서 QR 스캔 → 보증금 즉시 환급</span></li>
+            <li><b>4</b><span>노쇼 보증금은 참석자에게 자동 N빵</span></li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon" id="toast-icon">✅</span><span id="toast-msg"></span></div>
+<script src="js/main.js"></script>
+</body>
+</html>

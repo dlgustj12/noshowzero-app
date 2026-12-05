@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>QR 체크인 — 노쇼제로</title>
+  <meta name="theme-color" content="#5B5FFF">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="checkin">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo" aria-label="노쇼제로 홈">
+      <img src="assets/logo.svg" alt="" width="28" height="28">
+      노쇼제로 <small>NoShowZero</small>
+    </a>
+    <nav class="nav" aria-label="서비스 메뉴">
+      <a class="nav-link" href="create.html">모임 개설</a>
+      <a class="nav-link" href="join.html" data-keep-query>참여자 결제</a>
+      <a class="nav-link" href="checkin.html" data-keep-query aria-current="page">QR 체크인</a>
+    </nav>
+    <a href="create.html" class="btn btn-secondary btn-sm">새 약속 만들기</a>
+  </div>
+</header>
+
+<main class="app-main">
+  <div class="container app-container wide">
+    <div class="page-head">
+      <h1 class="page-title">QR 체크인</h1>
+      <p class="page-sub">모임 현장에서 이 QR을 보여주세요. 스캔한 참여자는 즉시 환급돼요.</p>
+    </div>
+
+    <nav class="flow-tabs" aria-label="진행 단계">
+      <a class="flow-tab" href="create.html"><span class="ft-icon">➕</span>만들기</a>
+      <a class="flow-tab" href="join.html" data-keep-query><span class="ft-icon">💳</span>결제</a>
+      <a class="flow-tab" href="checkin.html" data-keep-query aria-current="page"><span class="ft-icon">📲</span>QR 체크인</a>
+    </nav>
+
+    <div class="notice" id="demo-notice" hidden>
+      <span>💡</span>
+      <span>생성한 모임이 없어 <b>예시 모임</b>을 보여드리고 있어요. <a href="create.html">새 약속 만들기</a></span>
+    </div>
+
+    <div class="two-col even">
+      <!-- QR -->
+      <div class="sticky-side">
+        <section class="qr-card" aria-labelledby="qr-title">
+          <div class="qr-label">체크인 QR</div>
+          <h2 class="qr-title" id="qr-title">토익 스터디 6기</h2>
+          <p class="qr-meta" id="qr-meta">토요일 오전 10:00 · 강남 스터디카페 2호점</p>
+          <div class="qr-frame">
+            <canvas id="qr-canvas" width="232" height="232" role="img" aria-label="모임 체크인 QR 코드"></canvas>
+            <div class="qr-scan" aria-hidden="true"></div>
+          </div>
+          <p class="qr-hint">참여자가 이 QR을 스캔하면<br>보증금 <b id="qr-deposit">3,000원</b>이 즉시 환급됩니다</p>
+          <span class="qr-code-text" id="qr-code">NSZ-ABC123</span>
+        </section>
+      </div>
+
+      <!-- 현황 -->
+      <div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-num green" id="st-in">0</div><div class="stat-label">체크인 완료</div></div>
+          <div class="stat-card"><div class="stat-num red" id="st-out">0</div><div class="stat-label">미체크인 (노쇼)</div></div>
+          <div class="stat-card"><div class="stat-num indigo num" id="st-pool">0<small>원</small></div><div class="stat-label">분배될 노쇼 보증금</div></div>
+        </div>
+
+        <div class="card" style="padding:16px">
+          <div class="info-row" style="padding-top:0"><span class="info-key">체크인 진행률</span><span class="info-val num" id="prog-text">0 / 0명</span></div>
+          <div class="progress" aria-hidden="true"><div class="progress-fill green" id="prog-bar" style="width:0"></div></div>
+        </div>
+
+        <div class="list-head">
+          <h2>참여자별 체크인 현황</h2>
+          <p>탭하면 체크인 상태가 바뀌어요 (시연용)</p>
+        </div>
+        <ul class="attend-list" id="attend-list"></ul>
+
+        <button type="button" class="btn btn-primary btn-block btn-lg" id="settle-btn">모임 종료 · 자동 정산하기</button>
+        <p class="field-hint" style="text-align:center">정산하면 미체크인 인원은 노쇼로 확정되고, 보증금이 참석자에게 자동 분배돼요.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- 정산 결과 모달 -->
+<div class="modal" id="settle-modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+    <div class="modal-head">
+      <div>
+        <h2 class="modal-title" id="modal-title">정산 결과</h2>
+        <p class="modal-sub" id="modal-sub">토익 스터디 6기</p>
+      </div>
+      <button type="button" class="icon-btn" data-close aria-label="정산 결과 닫기">✕</button>
+    </div>
+    <div id="modal-body"></div>
+    <div class="modal-actions" id="modal-actions"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon" id="toast-icon">✅</span><span id="toast-msg"></span></div>
+<script src="js/main.js"></script>
+</body>
+</html>

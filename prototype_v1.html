@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>노쇼제로 — 프로토타입</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#F7F8FA;
+  --surface:#FFFFFF;
+  --indigo:#5B5FFF;
+  --indigo-lt:#EEF0FF;
+  --indigo-dim:#4347D4;
+  --green:#22C55E;
+  --green-lt:#DCFCE7;
+  --red:#F87171;
+  --red-lt:#FEE2E2;
+  --amber:#F59E0B;
+  --amber-lt:#FEF3C7;
+  --ink:#111827;
+  --ink-mid:#374151;
+  --ink-muted:#6B7280;
+  --ink-faint:#D1D5DB;
+  --r:14px;
+  --r-sm:8px;
+  --r-lg:20px;
+  --shadow:0 2px 12px rgba(0,0,0,.08);
+  --font:'Noto Sans KR',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#E5E7EB;font-family:var(--font);-webkit-font-smoothing:antialiased}
+
+/* 외부 프레임 */
+.stage{
+  min-height:100vh;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:32px 16px 48px;
+  gap:40px;
+  flex-wrap:wrap;
+}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.phone-label{font-size:.75rem;color:#6B7280;letter-spacing:.04em;font-weight:600}
+.phone{
+  width:375px;
+  height:780px;
+  background:var(--bg);
+  border-radius:40px;
+  overflow:hidden;
+  box-shadow:0 24px 64px rgba(0,0,0,.18);
+  position:relative;
+  display:flex;
+  flex-direction:column;
+}
+
+/* 상태바 */
+.statusbar{
+  height:44px;flex-shrink:0;
+  background:var(--surface);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;
+  font-size:.7rem;font-weight:600;color:var(--ink);
+}
+.sb-time{font-size:.8rem;font-weight:700}
+.sb-icons{display:flex;gap:5px;align-items:center}
+
+/* 헤더 */
+.appbar{
+  background:var(--surface);
+  padding:12px 20px 14px;
+  border-bottom:1px solid #F3F4F6;
+  flex-shrink:0;
+}
+.appbar-row{display:flex;align-items:center;justify-content:space-between}
+.appbar-logo{font-size:1.1rem;font-weight:900;color:var(--indigo);letter-spacing:-.03em}
+.appbar-sub{font-size:.72rem;color:var(--ink-muted);margin-top:2px}
+.icon-btn{width:36px;height:36px;border-radius:50%;background:var(--indigo-lt);display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;color:var(--indigo);font-size:1rem}
+
+/* 스크롤 영역 */
+.screen{flex:1;overflow-y:auto;padding:0 0 80px;scroll-behavior:smooth}
+.screen::-webkit-scrollbar{display:none}
+
+/* 탭바 */
+.tabbar{
+  position:absolute;bottom:0;left:0;right:0;
+  height:72px;
+  background:var(--surface);
+  border-top:1px solid #F3F4F6;
+  display:flex;align-items:center;justify-content:space-around;
+  padding-bottom:8px;
+}
+.tab{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  flex:1;cursor:pointer;border:none;background:none;padding:8px 0;
+  transition:color .18s;
+}
+.tab .t-icon{font-size:1.3rem;line-height:1}
+.tab .t-label{font-size:.62rem;font-weight:600;color:var(--ink-muted)}
+.tab.active .t-label{color:var(--indigo)}
+.tab-indicator{width:20px;height:3px;border-radius:2px;background:var(--indigo);margin-top:2px;opacity:0;transition:opacity .18s}
+.tab.active .tab-indicator{opacity:1}
+
+/* 패널 */
+.panel{display:none;animation:slideIn .22s ease}
+.panel.active{display:block}
+@keyframes slideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* 섹션 패딩 */
+.px{padding-left:20px;padding-right:20px}
+
+/* 배너/히어로 카드 */
+.hero-card{
+  margin:16px 20px;
+  background:var(--indigo);
+  border-radius:var(--r-lg);
+  padding:20px;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+.hero-card::after{
+  content:'';position:absolute;top:-30px;right:-30px;
+  width:120px;height:120px;border-radius:50%;
+  background:rgba(255,255,255,.08);
+}
+.hero-eyebrow{font-size:.7rem;font-weight:600;opacity:.75;margin-bottom:6px;letter-spacing:.04em}
+.hero-title{font-size:1.3rem;font-weight:900;line-height:1.25;margin-bottom:10px}
+.hero-desc{font-size:.78rem;opacity:.85;line-height:1.6;margin-bottom:16px}
+.hero-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#fff;color:var(--indigo);
+  font-size:.82rem;font-weight:700;
+  padding:10px 18px;border-radius:100px;border:none;cursor:pointer;
+  transition:transform .15s;
+}
+.hero-btn:active{transform:scale(.97)}
+
+/* 섹션 타이틀 */
+.sec-title{font-size:.72rem;font-weight:700;color:var(--ink-muted);letter-spacing:.06em;margin:20px 20px 10px}
+
+/* 모임 카드 */
+.meet-card{
+  background:var(--surface);
+  border-radius:var(--r);
+  margin:0 20px 10px;
+  padding:16px;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+  transition:transform .15s;
+}
+.meet-card:active{transform:scale(.985)}
+.meet-top{display:flex;align-items:flex-start;gap:12px}
+.meet-emoji{
+  width:44px;height:44px;border-radius:12px;
+  background:var(--indigo-lt);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;flex-shrink:0;
+}
+.meet-info{flex:1}
+.meet-name{font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:3px}
+.meet-meta{font-size:.72rem;color:var(--ink-muted)}
+.meet-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid #F3F4F6}
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:100px;padding:3px 10px;font-size:.7rem;font-weight:600}
+.badge-green{background:var(--green-lt);color:#15803D}
+.badge-amber{background:var(--amber-lt);color:#92400E}
+.badge-indigo{background:var(--indigo-lt);color:var(--indigo)}
+.badge-red{background:var(--red-lt);color:#B91C1C}
+.meet-deposit{font-size:.8rem;color:var(--ink-muted)}
+.meet-deposit strong{color:var(--ink);font-weight:700}
+
+/* 통계 그리드 */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 20px}
+.stat-card{background:var(--surface);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.stat-num{font-size:1.6rem;font-weight:900;color:var(--ink);line-height:1;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.stat-num.green{color:var(--green)}
+.stat-num.indigo{color:var(--indigo)}
+.stat-num.red{color:var(--red)}
+.stat-label{font-size:.7rem;color:var(--ink-muted);font-weight:500}
+
+/* 폼 영역 */
+.form-card{background:var(--surface);border-radius:var(--r);margin:0 20px 10px;padding:20px;box-shadow:var(--shadow)}
+.form-title{font-size:1rem;font-weight:800;color:var(--ink);margin-bottom:16px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.75rem;font-weight:600;color:var(--ink-mid);margin-bottom:6px}
+.field input,.field select{
+  width:100%;background:#F9FAFB;border:1.5px solid #E5E7EB;
+  border-radius:var(--r-sm);padding:11px 14px;
+  font-size:.88rem;color:var(--ink);font-family:var(--font);
+  outline:none;transition:border-color .15s;
+}
+.field input:focus,.field select:focus{border-color:var(--indigo)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.deposit-preview{
+  background:var(--indigo-lt);border-radius:var(--r-sm);
+  padding:12px 14px;margin-top:4px;
+  font-size:.8rem;color:var(--indigo-dim);line-height:1.6;
+}
+.deposit-preview strong{font-weight:700}
+
+/* 버튼 */
+.btn-primary{
+  width:100%;background:var(--indigo);color:#fff;
+  font-size:.9rem;font-weight:700;
+  padding:14px;border-radius:var(--r);
+  border:none;cursor:pointer;font-family:var(--font);
+  transition:background .15s,transform .1s;
+  margin-top:4px;
+}
+.btn-primary:active{background:var(--indigo-dim);transform:scale(.98)}
+.btn-secondary{
+  width:100%;background:#F3F4F6;color:var(--ink);
+  font-size:.88rem;font-weight:600;
+  padding:13px;border-radius:var(--r);
+  border:none;cursor:pointer;font-family:var(--font);
+  margin-top:8px;
+}
+
+/* 참여자 목록 */
+.attend-list{margin:0 20px}
+.attend-item{
+  background:var(--surface);border-radius:var(--r);
+  margin-bottom:8px;padding:14px 16px;
+  display:flex;align-items:center;gap:12px;
+  box-shadow:var(--shadow);
+}
+.avatar{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;font-weight:700;flex-shrink:0;
+}
+.avatar-green{background:var(--green-lt);color:#15803D}
+.avatar-amber{background:var(--amber-lt);color:#92400E}
+.avatar-red{background:var(--red-lt);color:#B91C1C}
+.avatar-indigo{background:var(--indigo-lt);color:var(--indigo)}
+.attend-info{flex:1}
+.attend-name{font-size:.88rem;font-weight:600;color:var(--ink)}
+.attend-role{font-size:.7rem;color:var(--ink-muted);margin-top:1px}
+.attend-status{text-align:right}
+.attend-amount{font-size:.8rem;font-weight:700;color:var(--green)}
+.attend-time{font-size:.68rem;color:var(--ink-muted)}
+
+/* 진행 바 */
+.progress-wrap{margin:0 20px 16px;background:var(--surface);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.prog-row{display:flex;justify-content:space-between;margin-bottom:8px}
+.prog-label{font-size:.78rem;color:var(--ink-mid);font-weight:500}
+.prog-val{font-size:.78rem;font-weight:700;color:var(--indigo)}
+.prog-bar{height:6px;background:#F3F4F6;border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--indigo);border-radius:3px;transition:width .6s ease}
+
+/* QR 화면 */
+.qr-card{
+  background:var(--surface);border-radius:var(--r-lg);
+  margin:16px 20px;padding:24px 20px;
+  box-shadow:var(--shadow);text-align:center;
+}
+.qr-title{font-size:.85rem;font-weight:700;color:var(--ink-muted);margin-bottom:4px}
+.qr-name{font-size:1.1rem;font-weight:900;color:var(--ink);margin-bottom:16px}
+.qr-box{
+  width:180px;height:180px;margin:0 auto 16px;
+  border-radius:16px;background:#111;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.qr-pattern{
+  display:grid;grid-template-columns:repeat(10,1fr);gap:2px;
+  width:140px;
+}
+.qr-cell{height:14px;border-radius:1px}
+.qr-scan-line{
+  position:absolute;left:0;right:0;height:2px;background:var(--green);
+  opacity:.9;animation:scanLine 2s ease-in-out infinite;
+}
+@keyframes scanLine{0%{top:10%}50%{top:85%}100%{top:10%}}
+.qr-hint{font-size:.75rem;color:var(--ink-muted);line-height:1.6}
+
+.refund-banner{
+  margin:0 20px 10px;
+  background:var(--green-lt);border-radius:var(--r);
+  padding:14px 16px;
+  display:flex;align-items:center;gap:12px;
+}
+.refund-icon{font-size:1.6rem}
+.refund-text{}
+.refund-label{font-size:.75rem;font-weight:600;color:#15803D}
+.refund-amount{font-size:1.2rem;font-weight:900;color:#15803D}
+
+.noshow-banner{
+  margin:0 20px 10px;
+  background:var(--red-lt);border-radius:var(--r);
+  padding:14px 16px;
+}
+.noshow-label{font-size:.75rem;font-weight:600;color:#B91C1C;margin-bottom:4px}
+.noshow-row{display:flex;align-items:center;justify-content:space-between}
+.noshow-name{font-size:.85rem;color:#991B1B;font-weight:600}
+.noshow-amt{font-size:.85rem;font-weight:700;color:#B91C1C}
+
+.settle-card{
+  background:var(--surface);border-radius:var(--r);
+  margin:0 20px 10px;padding:16px;box-shadow:var(--shadow);
+}
+.settle-title{font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:12px}
+.settle-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #F3F4F6;font-size:.82rem}
+.settle-row:last-child{border:none;padding-top:10px;margin-top:4px}
+.settle-row.total{font-weight:800;color:var(--green)}
+.settle-key{color:var(--ink-muted)}
+.settle-val{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* 토스트 */
+.toast{
+  position:absolute;bottom:88px;left:20px;right:20px;
+  background:#111;color:#fff;border-radius:12px;
+  padding:13px 16px;font-size:.82rem;font-weight:500;
+  display:flex;align-items:center;gap:10px;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .25s,transform .25s;
+  pointer-events:none;z-index:50;
+}
+.toast.show{opacity:1;transform:none}
+.toast-icon{font-size:1rem}
+
+/* 반응형 */
+@media(max-width:420px){
+  .stage{padding:0;gap:0}
+  .phone{width:100%;height:100vh;border-radius:0}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+
+<!-- ── 폰 1: 주최자 화면 ── -->
+<div class="phone-wrap">
+  <div class="phone-label">주최자 화면</div>
+  <div class="phone">
+    <div class="statusbar">
+      <span class="sb-time">9:41</span>
+      <div class="sb-icons">
+        <span>●●●</span><span>WiFi</span><span>🔋</span>
+      </div>
+    </div>
+    <div class="appbar">
+      <div class="appbar-row">
+        <div>
+          <div class="appbar-logo">노쇼제로</div>
+          <div class="appbar-sub">안녕하세요, 김지수님 👋</div>
+        </div>
+        <button class="icon-btn" onclick="showToast('host-phone','🔔 알림이 없습니다')">🔔</button>
+      </div>
+    </div>
+
+    <div class="screen" id="host-screen">
+      <!-- 탭 1: 홈 -->
+      <div class="panel active" id="host-home">
+        <div class="hero-card">
+          <div class="hero-eyebrow">이번 주 모임</div>
+          <div class="hero-title">토익 스터디<br>D-2 남았어요</div>
+          <div class="hero-desc">5명이 보증금 3,000원을 납부했어요.<br>QR 코드를 준비해 두세요.</div>
+          <button class="hero-btn" onclick="switchTab('host','qr')">QR 보기 →</button>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-num indigo">5<span style="font-size:.9rem">/6</span></div>
+            <div class="stat-label">보증금 납부 완료</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num green">15,000<span style="font-size:.8rem">원</span></div>
+            <div class="stat-label">총 보증금 예치액</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">3</div>
+            <div class="stat-label">생성한 모임 수</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" style="color:var(--amber)">1</div>
+            <div class="stat-label">미납자 (독촉 필요)</div>
+          </div>
+        </div>
+
+        <div class="sec-title">진행 중인 모임</div>
+
+        <div class="meet-card" onclick="switchTab('host','detail')">
+          <div class="meet-top">
+            <div class="meet-emoji">📚</div>
+            <div class="meet-info">
+              <div class="meet-name">토익 스터디 6기</div>
+              <div class="meet-meta">토요일 오전 10시 · 강남 스터디카페</div>
+            </div>
+            <span class="badge badge-amber">D-2</span>
+          </div>
+          <div class="meet-bottom">
+            <span class="badge badge-indigo">5/6 납부</span>
+            <span class="meet-deposit">보증금 <strong>3,000원</strong></span>
+          </div>
+        </div>
+
+        <div class="meet-card">
+          <div class="meet-top">
+            <div class="meet-emoji">🍻</div>
+            <div class="meet-info">
+              <div class="meet-name">3학년 번개 모임</div>
+              <div class="meet-meta">다음 주 금요일 · 홍대입구</div>
+            </div>
+            <span class="badge badge-indigo">D-6</span>
+          </div>
+          <div class="meet-bottom">
+            <span class="badge badge-green">8/8 납부</span>
+            <span class="meet-deposit">보증금 <strong>5,000원</strong></span>
+          </div>
+        </div>
+
+        <div class="sec-title">지난 모임</div>
+        <div class="meet-card">
+          <div class="meet-top">
+            <div class="meet-emoji">💻</div>
+            <div class="meet-info">
+              <div class="meet-name">캡스톤 팀플 미팅</div>
+              <div class="meet-meta">지난주 수요일 · 도서관 스터디룸</div>
+            </div>
+            <span class="badge badge-red">노쇼 1명</span>
+          </div>
+          <div class="meet-bottom">
+            <span class="badge badge-green">정산 완료</span>
+            <span class="meet-deposit">+600원 환급받음</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 탭 2: 모임 만들기 -->
+      <div class="panel" id="host-create">
+        <div class="form-card" style="margin-top:16px">
+          <div class="form-title">새 약속 만들기</div>
+          <div class="field">
+            <label>모임 이름</label>
+            <input type="text" placeholder="예: 토익 스터디 7기" value="토익 스터디 7기"/>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>날짜</label>
+              <input type="date" value="2026-11-01"/>
+            </div>
+            <div class="field">
+              <label>시간</label>
+              <input type="time" value="10:00"/>
+            </div>
+          </div>
+          <div class="field">
+            <label>장소</label>
+            <input type="text" placeholder="예: 강남 스터디카페 2호점" value="강남 스터디카페 2호점"/>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>인원 수</label>
+              <input type="number" value="6" min="2" max="30" id="p-count" oninput="updatePreview()"/>
+            </div>
+            <div class="field">
+              <label>보증금 (원)</label>
+              <input type="number" value="3000" step="1000" id="p-deposit" oninput="updatePreview()"/>
+            </div>
+          </div>
+          <div class="deposit-preview" id="dep-preview">
+            보증금 <strong>3,000원</strong>씩 · 총 <strong>18,000원</strong> 예치<br>
+            노쇼 1명 발생 시 → 참석자 1인당 <strong>+600원</strong> 추가 환급
+          </div>
+        </div>
+        <div style="margin:0 20px">
+          <button class="btn-primary" onclick="handleCreate()">카톡 공유 링크 생성하기</button>
+          <button class="btn-secondary">임시 저장</button>
+        </div>
+      </div>
+
+      <!-- 탭 3: QR -->
+      <div class="panel" id="host-qr">
+        <div class="qr-card">
+          <div class="qr-title">체크인 QR</div>
+          <div class="qr-name">토익 스터디 6기</div>
+          <div class="qr-box" id="qr-box">
+            <div class="qr-pattern" id="qr-cells"></div>
+            <div class="qr-scan-line"></div>
+          </div>
+          <div class="qr-hint">참여자가 이 QR을 스캔하면<br>보증금 3,000원이 즉시 환급됩니다</div>
+        </div>
+
+        <div class="sec-title">참여자 현황</div>
+        <div class="attend-list">
+          <div class="attend-item">
+            <div class="avatar avatar-green">지수</div>
+            <div class="attend-info">
+              <div class="attend-name">김지수 (나)</div>
+              <div class="attend-role">주최자 · 체크인 완료</div>
+            </div>
+            <div class="attend-status">
+              <div class="attend-amount">+3,000원</div>
+              <div class="attend-time">10:02</div>
+            </div>
+          </div>
+          <div class="attend-item">
+            <div class="avatar avatar-green">현우</div>
+            <div class="attend-info">
+              <div class="attend-name">박현우</div>
+              <div class="attend-role">체크인 완료</div>
+            </div>
+            <div class="attend-status">
+              <div class="attend-amount">+3,000원</div>
+              <div class="attend-time">10:05</div>
+            </div>
+          </div>
+          <div class="attend-item">
+            <div class="avatar avatar-green">민준</div>
+            <div class="attend-info">
+              <div class="attend-name">이민준</div>
+              <div class="attend-role">체크인 완료</div>
+            </div>
+            <div class="attend-status">
+              <div class="attend-amount">+3,000원</div>
+              <div class="attend-time">10:08</div>
+            </div>
+          </div>
+          <div class="attend-item" style="opacity:.5">
+            <div class="avatar avatar-red">서연</div>
+            <div class="attend-info">
+              <div class="attend-name">최서연</div>
+              <div class="attend-role">미체크인 (노쇼 처리 예정)</div>
+            </div>
+            <div class="attend-status">
+              <div class="attend-amount" style="color:var(--red)">-3,000원</div>
+              <div class="attend-time">노쇼</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin:12px 20px 0">
+          <button class="btn-primary" onclick="handleSettle()">모임 종료 · 자동 정산</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 탭바 -->
+    <div class="tabbar">
+      <button class="tab active" id="host-tab-home" onclick="switchTab('host','home')">
+        <span class="t-icon">🏠</span>
+        <span class="t-label">홈</span>
+        <div class="tab-indicator"></div>
+      </button>
+      <button class="tab" id="host-tab-create" onclick="switchTab('host','create')">
+        <span class="t-icon">➕</span>
+        <span class="t-label">만들기</span>
+        <div class="tab-indicator"></div>
+      </button>
+      <button class="tab" id="host-tab-qr" onclick="switchTab('host','qr')">
+        <span class="t-icon">📲</span>
+        <span class="t-label">QR</span>
+        <div class="tab-indicator"></div>
+      </button>
+    </div>
+
+    <!-- 토스트 -->
+    <div class="toast" id="host-toast">
+      <span class="toast-icon">✅</span>
+      <span id="host-toast-msg">링크가 복사됐어요!</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── 폰 2: 참여자 화면 ── -->
+<div class="phone-wrap">
+  <div class="phone-label">참여자 화면</div>
+  <div class="phone">
+    <div class="statusbar">
+      <span class="sb-time">9:41</span>
+      <div class="sb-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div>
+    </div>
+
+    <div class="screen" id="part-screen">
+      <!-- 화면 A: 링크 수신 -->
+      <div class="panel active" id="part-link">
+        <div style="padding:20px 20px 0">
+          <div style="font-size:.7rem;font-weight:600;color:var(--ink-muted);margin-bottom:12px">카카오톡 단톡방 · 토익 스터디 6기</div>
+          <!-- 카톡 메시지 버블 -->
+          <div style="display:flex;gap:8px;margin-bottom:16px">
+            <div style="width:32px;height:32px;border-radius:8px;background:#FFE100;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;flex-shrink:0">지수</div>
+            <div>
+              <div style="font-size:.72rem;color:var(--ink-muted);margin-bottom:4px">김지수</div>
+              <div style="background:#fff;border-radius:0 12px 12px 12px;padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,.08);max-width:240px">
+                <div style="font-size:.82rem;color:var(--ink);line-height:1.6;margin-bottom:8px">이번 주 토요일 스터디 보증금 3,000원 걸어뒀어요! 아래 링크 클릭해서 결제해 주세요 🙏</div>
+                <!-- 링크 카드 -->
+                <div style="background:#F7F8FA;border-radius:10px;padding:12px;border:1px solid #E5E7EB;cursor:pointer" onclick="switchPart('pay')">
+                  <div style="display:flex;align-items:center;gap:8px">
+                    <div style="width:36px;height:36px;border-radius:8px;background:var(--indigo);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;flex-shrink:0">🔗</div>
+                    <div>
+                      <div style="font-size:.8rem;font-weight:700;color:var(--indigo)">노쇼제로 — 보증금 결제</div>
+                      <div style="font-size:.68rem;color:var(--ink-muted)">noshowzero.kr/join/abc123</div>
+                    </div>
+                  </div>
+                  <div style="margin-top:8px;background:var(--indigo);color:#fff;text-align:center;border-radius:6px;padding:7px;font-size:.78rem;font-weight:600">
+                    탭해서 결제하기 →
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="text-align:center;font-size:.7rem;color:var(--ink-muted);margin:8px 0">↑ 위 링크를 탭하면 결제 화면으로 이동합니다</div>
+        </div>
+      </div>
+
+      <!-- 화면 B: 결제 -->
+      <div class="panel" id="part-pay">
+        <div style="background:var(--surface);padding:20px;border-bottom:1px solid #F3F4F6">
+          <div style="font-size:.72rem;color:var(--ink-muted);margin-bottom:4px">노쇼제로</div>
+          <div style="font-size:1.1rem;font-weight:900;color:var(--ink)">토익 스터디 6기</div>
+          <div style="font-size:.78rem;color:var(--ink-muted);margin-top:4px">토요일 오전 10:00 · 강남 스터디카페 2호점</div>
+        </div>
+        <div class="form-card" style="margin-top:12px">
+          <div style="font-size:.82rem;font-weight:600;color:var(--ink-mid);margin-bottom:12px">약속 정보</div>
+          <div class="settle-row"><span class="settle-key">주최자</span><span class="settle-val">김지수</span></div>
+          <div class="settle-row"><span class="settle-key">참여 인원</span><span class="settle-val">6명</span></div>
+          <div class="settle-row"><span class="settle-key">보증금</span><span class="settle-val" style="color:var(--indigo);font-size:.95rem;font-weight:800">3,000원</span></div>
+          <div class="settle-row" style="border:none;padding-top:0"><span class="settle-key" style="font-size:.7rem;color:var(--ink-muted)">당일 QR 스캔 시 100% 환급</span></div>
+        </div>
+        <div style="margin:0 20px;background:var(--indigo-lt);border-radius:var(--r-sm);padding:12px 14px;font-size:.75rem;color:var(--indigo-dim);line-height:1.6;margin-bottom:12px">
+          ✔ 약속 장소에서 QR을 찍으면 3,000원 전액 즉시 환급<br>
+          ✔ 노쇼 발생 시 해당 보증금이 참석자에게 자동 분배
+        </div>
+        <div style="margin:0 20px">
+          <button class="btn-primary" style="background:#FFE100;color:#3A1D00;font-size:.88rem" onclick="switchPart('done')">
+            카카오페이로 3,000원 결제
+          </button>
+          <div style="text-align:center;font-size:.7rem;color:var(--ink-muted);margin-top:10px">앱 설치 불필요 · 30초 이내 완료</div>
+        </div>
+      </div>
+
+      <!-- 화면 C: 결제 완료 & 리마인더 -->
+      <div class="panel" id="part-done">
+        <div style="text-align:center;padding:32px 20px 20px">
+          <div style="font-size:3rem;margin-bottom:12px">✅</div>
+          <div style="font-size:1.1rem;font-weight:900;color:var(--ink);margin-bottom:6px">보증금 납부 완료!</div>
+          <div style="font-size:.82rem;color:var(--ink-muted);line-height:1.6">약속 당일 QR을 스캔하면<br>3,000원이 즉시 돌아와요</div>
+        </div>
+
+        <!-- 리마인더 알림 -->
+        <div style="margin:0 20px 10px;background:#111;border-radius:14px;padding:16px;color:#fff">
+          <div style="font-size:.68rem;font-weight:600;opacity:.6;margin-bottom:6px">🔔 노쇼제로 · 방금</div>
+          <div style="font-size:.85rem;font-weight:600;margin-bottom:4px">내일 토익 스터디가 있어요!</div>
+          <div style="font-size:.78rem;opacity:.8;line-height:1.5">토요일 오전 10:00 · 강남 스터디카페<br>보증금 <strong>3,000원</strong>이 걸려 있습니다 🏃</div>
+        </div>
+
+        <div style="margin:4px 20px 10px;background:var(--surface);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)">
+          <div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:12px">내 보증금 현황</div>
+          <div class="settle-row"><span class="settle-key">납부한 보증금</span><span class="settle-val">3,000원</span></div>
+          <div class="settle-row"><span class="settle-key">QR 체크인 후 환급</span><span class="settle-val" style="color:var(--green)">+3,000원</span></div>
+          <div class="settle-row" style="border:none"><span class="settle-key">노쇼 1명 발생 시</span><span class="settle-val" style="color:var(--green)">+3,600원</span></div>
+        </div>
+
+        <!-- QR 체크인 버튼 -->
+        <div style="margin:0 20px">
+          <button class="btn-primary" onclick="switchPart('checkin')">QR 스캔해서 체크인하기 📲</button>
+        </div>
+      </div>
+
+      <!-- 화면 D: QR 스캔 & 환급 -->
+      <div class="panel" id="part-checkin">
+        <div style="text-align:center;padding:24px 20px 16px">
+          <div style="font-size:.82rem;font-weight:700;color:var(--ink-muted);margin-bottom:16px">QR 스캔 중...</div>
+          <!-- 카메라 뷰파인더 시뮬 -->
+          <div style="width:220px;height:220px;margin:0 auto 16px;background:#111;border-radius:20px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden">
+            <div style="width:150px;height:150px;border:2px solid rgba(255,255,255,.3);border-radius:8px;position:relative">
+              <div style="position:absolute;top:-2px;left:-2px;width:24px;height:24px;border-top:3px solid var(--green);border-left:3px solid var(--green);border-radius:4px 0 0 0"></div>
+              <div style="position:absolute;top:-2px;right:-2px;width:24px;height:24px;border-top:3px solid var(--green);border-right:3px solid var(--green);border-radius:0 4px 0 0"></div>
+              <div style="position:absolute;bottom:-2px;left:-2px;width:24px;height:24px;border-bottom:3px solid var(--green);border-left:3px solid var(--green);border-radius:0 0 0 4px"></div>
+              <div style="position:absolute;bottom:-2px;right:-2px;width:24px;height:24px;border-bottom:3px solid var(--green);border-right:3px solid var(--green);border-radius:0 0 4px 0"></div>
+              <div id="scan-status" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2rem">📷</div>
+            </div>
+            <div style="position:absolute;left:0;right:0;height:2px;background:var(--green);opacity:.8;animation:scanLine 2s ease-in-out infinite"></div>
+          </div>
+          <div style="font-size:.78rem;color:#9CA3AF;margin-bottom:20px">주최자의 QR 코드에 카메라를 비추세요</div>
+          <button class="btn-primary" style="margin:0 20px;width:calc(100% - 40px)" onclick="simulateScan()">스캔 성공 시뮬레이션 ▶</button>
+        </div>
+
+        <!-- 환급 결과 (숨김) -->
+        <div id="refund-result" style="display:none;padding:0 20px">
+          <div style="text-align:center;padding:16px 0 20px">
+            <div style="font-size:2.5rem;margin-bottom:8px">🎉</div>
+            <div style="font-size:1.1rem;font-weight:900;color:var(--ink);margin-bottom:4px">체크인 완료!</div>
+            <div style="font-size:.8rem;color:var(--ink-muted)">보증금이 환급됩니다</div>
+          </div>
+          <div class="refund-banner">
+            <div class="refund-icon">💸</div>
+            <div class="refund-text">
+              <div class="refund-label">즉시 환급 금액</div>
+              <div class="refund-amount">+3,000원</div>
+            </div>
+          </div>
+          <div class="noshow-banner">
+            <div class="noshow-label">노쇼 1명 · 추가 분배</div>
+            <div class="noshow-row">
+              <span class="noshow-name">최서연 — 미체크인</span>
+              <span class="noshow-amt">÷ 5명 = +600원</span>
+            </div>
+          </div>
+          <div class="settle-card">
+            <div class="settle-title">최종 정산 내역</div>
+            <div class="settle-row"><span class="settle-key">납부한 보증금</span><span class="settle-val">3,000원</span></div>
+            <div class="settle-row"><span class="settle-key">QR 체크인 환급</span><span class="settle-val" style="color:var(--green)">+3,000원</span></div>
+            <div class="settle-row"><span class="settle-key">노쇼 분배 추가</span><span class="settle-val" style="color:var(--green)">+600원</span></div>
+            <div class="settle-row total"><span>실제 받는 금액</span><span>+3,600원</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 탭바 (참여자) -->
+    <div class="tabbar">
+      <button class="tab active" id="part-tab-link" onclick="switchPart('link')">
+        <span class="t-icon">💬</span>
+        <span class="t-label">링크 수신</span>
+        <div class="tab-indicator"></div>
+      </button>
+      <button class="tab" id="part-tab-pay" onclick="switchPart('pay')">
+        <span class="t-icon">💳</span>
+        <span class="t-label">보증금 결제</span>
+        <div class="tab-indicator"></div>
+      </button>
+      <button class="tab" id="part-tab-checkin" onclick="switchPart('checkin')">
+        <span class="t-icon">📲</span>
+        <span class="t-label">QR 체크인</span>
+        <div class="tab-indicator"></div>
+      </button>
+    </div>
+
+    <div class="toast" id="part-toast">
+      <span class="toast-icon">🎉</span>
+      <span id="part-toast-msg">체크인 완료!</span>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+// QR 패턴 생성
+function makeQR(){
+  const c=document.getElementById('qr-cells');
+  if(!c)return;
+  const colors=['#fff','#B6F542','#5B5FFF'];
+  let h='';
+  for(let i=0;i<100;i++){
+    const r=Math.random();
+    const col=r<.55?'#111':r<.7?'#1a1a1a':r<.8?'#5B5FFF':r<.9?'#B6F542':'#2a2a2a';
+    h+=`<div class="qr-cell" style="background:${col}"></div>`;
+  }
+  c.innerHTML=h;
+}
+makeQR();
+
+// 주최자 탭 전환
+function switchTab(phone,tab){
+  ['home','create','qr','detail'].forEach(t=>{
+    const p=document.getElementById(phone+'-'+t);
+    if(p){p.classList.remove('active')}
+    const tb=document.getElementById(phone+'-tab-'+t);
+    if(tb){tb.classList.remove('active')}
+  });
+  const target=document.getElementById(phone+'-'+tab);
+  if(target)target.classList.add('active');
+  const tabBtn=document.getElementById(phone+'-tab-'+tab);
+  if(tabBtn)tabBtn.classList.add('active');
+}
+
+// 참여자 화면 전환
+function switchPart(screen){
+  ['link','pay','done','checkin'].forEach(s=>{
+    const p=document.getElementById('part-'+s);
+    if(p)p.classList.remove('active');
+    const t=document.getElementById('part-tab-'+s);
+    if(t)t.classList.remove('active');
+  });
+  const target=document.getElementById('part-'+screen);
+  if(target)target.classList.add('active');
+  const tabTarget=document.getElementById('part-tab-'+screen);
+  if(tabTarget)tabTarget.classList.add('active');
+}
+
+// 보증금 미리보기 업데이트
+function updatePreview(){
+  const cnt=parseInt(document.getElementById('p-count')?.value||6);
+  const dep=parseInt(document.getElementById('p-deposit')?.value||3000);
+  const total=cnt*dep;
+  const perPerson=dep>0&&cnt>1?Math.floor(dep/(cnt-1)):0;
+  const el=document.getElementById('dep-preview');
+  if(el){
+    el.innerHTML=`보증금 <strong>${dep.toLocaleString()}원</strong>씩 · 총 <strong>${total.toLocaleString()}원</strong> 예치<br>노쇼 1명 발생 시 → 참석자 1인당 <strong>+${perPerson.toLocaleString()}원</strong> 추가 환급`;
+  }
+}
+
+// 링크 생성
+function handleCreate(){
+  showToast('host','✅ 링크가 생성됐어요! 단톡방에 공유해 보세요');
+  setTimeout(()=>switchTab('host','home'),1800);
+}
+
+// 정산
+function handleSettle(){
+  showToast('host','🎉 정산 완료! 참석자에게 보증금이 환급됐어요');
+}
+
+// QR 스캔 시뮬레이션
+function simulateScan(){
+  const btn=document.querySelector('#part-checkin .btn-primary');
+  if(btn){btn.textContent='스캔 중...';btn.disabled=true}
+  const st=document.getElementById('scan-status');
+  if(st)st.textContent='✅';
+  setTimeout(()=>{
+    const r=document.getElementById('refund-result');
+    if(r)r.style.display='block';
+    showToast('part','💸 3,600원이 환급됩니다!');
+    document.getElementById('part-screen').scrollTo({top:9999,behavior:'smooth'});
+  },1000);
+}
+
+// 토스트
+function showToast(phone,msg){
+  const t=document.getElementById(phone+'-toast');
+  const m=document.getElementById(phone+'-toast-msg');
+  if(!t||!m)return;
+  m.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+</script>
+</body>
+</html>

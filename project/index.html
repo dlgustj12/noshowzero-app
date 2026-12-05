@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>노쇼제로 — 단톡방 링크 하나로 끝내는 약속 보증금</title>
+  <meta name="description" content="노쇼제로는 단톡방에 링크 하나로 공유하는 약속 보증금 웹 서비스입니다. 앱 설치 없이 보증금 결제, QR 체크인 즉시 환급, 노쇼 보증금 자동 N빵 정산.">
+  <meta name="theme-color" content="#5B5FFF">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="landing">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo" aria-label="노쇼제로 홈">
+      <img src="assets/logo.svg" alt="" width="28" height="28">
+      노쇼제로 <small>NoShowZero</small>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav-link" href="#how">작동 방식</a>
+      <a class="nav-link" href="#market">시장 규모</a>
+      <a class="nav-link" href="#pain">페인 포인트</a>
+      <a class="nav-link" href="#compare">비교</a>
+    </nav>
+    <a href="create.html" class="btn btn-primary btn-sm">약속 만들기</a>
+  </div>
+</header>
+
+<main>
+  <!-- ① 히어로 -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-pill">🔗 앱 설치 없이 · 웹 링크 하나로</span>
+        <h1 class="hero-title">단톡방에 링크 하나,<br><em>노쇼 없는 약속</em>의 시작</h1>
+        <p class="hero-desc">
+          소액 보증금을 걸고, 현장에서 QR만 찍으면 즉시 환급.
+          노쇼가 생기면 그 보증금은 참석자에게 자동으로 N빵됩니다.
+          이제 "비용 어떻게 할까요?"를 꺼낼 필요가 없어요.
+        </p>
+        <div class="hero-ctas">
+          <a href="create.html" class="btn btn-white btn-lg">약속 링크 만들기 →</a>
+          <a href="join.html" class="btn btn-ghost-white btn-lg">참여자 화면 미리보기</a>
+        </div>
+        <p class="hero-note">참여자는 카톡 링크 클릭 → 카카오페이 결제까지 30초면 끝나요.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong class="num">73%</strong><span>소모임 노쇼<br>피해 경험률</span></div>
+          <div class="hero-stat"><strong class="num">4~8회</strong><span>2030 월평균<br>소모임 조직</span></div>
+          <div class="hero-stat"><strong class="num">30초</strong><span>참여자 1인당<br>결제 소요</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="mock-phone">
+          <div class="mock-chat-head">카카오톡 단톡방 · 토익 스터디 6기</div>
+          <div class="mock-bubble-row">
+            <div class="mock-avatar">지수</div>
+            <div class="mock-bubble">
+              이번 주 토요일 스터디 보증금 3,000원 걸어뒀어요! 링크 눌러서 결제해 주세요 🙏
+              <div class="mock-link">
+                <b>노쇼제로 — 보증금 결제</b>
+                <small>noshowzero.kr/join/abc123</small>
+                <div class="mock-cta">탭해서 결제하기 →</div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-settle">
+            <div class="mock-settle-title">자동 정산 완료 <span class="badge badge-green">✓ 정산</span></div>
+            <div class="mock-row"><span>QR 체크인 환급</span><span class="num">+3,000원</span></div>
+            <div class="mock-row"><span>노쇼 1명 · ÷ 5명 분배</span><span class="num">+600원</span></div>
+            <div class="mock-row"><span>실제 받는 금액</span><span class="num">+3,600원</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 작동 방식 -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">HOW IT WORKS</span>
+        <h2 class="section-title">3단계면 끝나는 약속 보증금</h2>
+        <p class="section-desc">주최자는 2분, 참여자는 30초. 나머지는 시스템이 알아서 처리합니다.</p>
+      </div>
+      <div class="steps">
+        <article class="step-card">
+          <div class="step-num">STEP</div>
+          <div class="step-icon">🔗</div>
+          <h3 class="step-title">링크 생성</h3>
+          <p class="step-desc">모임명·일시·장소·인원·보증금을 입력하고 링크를 만들어 단톡방에 공유하세요. 참여자는 링크 클릭 → 카카오페이로 결제하면 끝.</p>
+          <div class="step-meta"><span class="badge badge-indigo">주최자 약 2분</span><span class="badge badge-indigo">참여자 30~60초</span></div>
+        </article>
+        <article class="step-card">
+          <div class="step-num">STEP</div>
+          <div class="step-icon">📲</div>
+          <h3 class="step-title">QR 체크인</h3>
+          <p class="step-desc">모임 당일 주최자가 QR을 보여주면 참여자가 스캔해 출석 확인. 보증금 3,000원이 그 자리에서 즉시 환급됩니다.</p>
+          <div class="step-meta"><span class="badge badge-green">1인당 10초 이내</span><span class="badge badge-green">즉시 환급</span></div>
+        </article>
+        <article class="step-card">
+          <div class="step-num">STEP</div>
+          <div class="step-icon">💸</div>
+          <h3 class="step-title">자동 정산</h3>
+          <p class="step-desc">QR 미체크 인원은 노쇼로 확정, 그 보증금은 참석자에게 자동 N빵. 6인 모임 노쇼 1명이면 참석자 5명에게 1인 +600원 추가 환급.</p>
+          <div class="step-meta"><span class="badge badge-amber">약 5분 이내 자동 처리</span><span class="badge badge-amber">정산 요청 불필요</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ 시장 규모 -->
+  <section class="section section-alt" id="market">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">MARKET SIZE</span>
+        <h2 class="section-title">연간 약 1조 9,872억 원의 약속 시장</h2>
+        <p class="section-desc">국내 2030 인구 약 1,380만 명이 매달 만드는 소모임. 개인 간 약속의 노쇼에는 아직 제도적 해결책이 없습니다.</p>
+      </div>
+      <div class="market-grid">
+        <article class="market-card tam">
+          <div class="market-tag"><strong>TAM</strong><span>전체 시장</span></div>
+          <div class="market-value num">약 1조 9,872억 원</div>
+          <div class="market-value-label">연간 거래액 (이론적 최대)</div>
+          <div class="market-revenue">수수료 5% 기준 수익 <b class="num">약 993억 원/년</b></div>
+          <ul class="market-list">
+            <li><span>국내 2030 인구</span><span class="num">약 1,380만 명</span></li>
+            <li><span>월평균 소모임 참여</span><span class="num">4회</span></li>
+            <li><span>1회당 평균 보증금</span><span class="num">3,000원</span></li>
+          </ul>
+          <p class="market-formula">1,380만 × 4회 × 12개월 × 3,000원</p>
+        </article>
+        <article class="market-card sam">
+          <div class="market-tag"><strong>SAM</strong><span>서비스 가용 시장</span></div>
+          <div class="market-value num">약 4,932억 원</div>
+          <div class="market-value-label">연간 거래액</div>
+          <div class="market-revenue">수수료 5% 기준 수익 <b class="num">약 247억 원/년</b></div>
+          <ul class="market-list">
+            <li><span>실질 타깃 인구</span><span class="num">약 685만 명</span></li>
+            <li><span>노쇼 경험률 · 간편결제 이용률</span><span class="num">73% · 68%</span></li>
+            <li><span>월평균 보증금 결제</span><span class="num">2회</span></li>
+          </ul>
+          <p class="market-formula">685만 × 2회 × 12개월 × 3,000원</p>
+        </article>
+        <article class="market-card som">
+          <div class="market-tag"><strong>SOM</strong><span>3년차 획득 목표</span></div>
+          <div class="market-value num">약 147억 원</div>
+          <div class="market-value-label">연간 거래액</div>
+          <div class="market-revenue">수수료 5% 기준 수익 <b class="num">약 7.4억 원/년</b></div>
+          <ul class="market-list">
+            <li><span>목표 사용자</span><span class="num">약 20만 5천 명</span></li>
+            <li><span>초기 침투율</span><span class="num">3%</span></li>
+            <li><span>초기 거점</span><span>수도권 대학가</span></li>
+          </ul>
+          <p class="market-formula">20.5만 × 2회 × 12개월 × 3,000원</p>
+        </article>
+      </div>
+      <p class="market-foot">계산 기준: 국내 데이터 (2024년 기준) · 플랫폼 수수료 5%</p>
+    </div>
+  </section>
+
+  <!-- ④ 페인 포인트 -->
+  <section class="section" id="pain">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">PAIN POINTS</span>
+        <h2 class="section-title">노쇼가 남기는 세 가지 상처</h2>
+        <p class="section-desc">노쇼가 발생하면 비용 손실, 시간 낭비, 관계 신뢰도 하락이 연쇄적으로 일어납니다.</p>
+      </div>
+      <div class="pain-grid">
+        <article class="pain-card">
+          <div class="pain-head">
+            <div class="pain-icon">💰</div>
+            <div class="pain-stars" aria-label="강도 5점 만점에 5점">★★★★★<small>강도</small></div>
+          </div>
+          <span class="pain-label">페인 포인트 ①</span>
+          <h3 class="pain-title">돈 낭비 (Financial Loss)</h3>
+          <p class="pain-quote">"내가 왜 안 온 사람 몫까지 내야 해?"</p>
+          <ul class="pain-list">
+            <li>스터디룸·카페 예약 취소 불가로 인한 비용 손실이 주최자에게 집중됨</li>
+            <li>노쇼 인원의 비용 분담 요청이 현실적으로 어렵고, 주최자가 조용히 감수하는 패턴 반복</li>
+            <li>소액이지만 반복되면 월 1~2만 원 이상의 누적 손실 발생</li>
+          </ul>
+        </article>
+        <article class="pain-card">
+          <div class="pain-head">
+            <div class="pain-icon">⏰</div>
+            <div class="pain-stars" aria-label="강도 5점 만점에 4점">★★★★☆<small>강도</small></div>
+          </div>
+          <span class="pain-label">페인 포인트 ②</span>
+          <h3 class="pain-title">시간 낭비 (Time Loss)</h3>
+          <p class="pain-quote">"오려고 준비했던 내 시간은 누가 보상해 줘?"</p>
+          <ul class="pain-list">
+            <li>당일 취소로 인한 이동 시간, 대기 시간, 일정 재조율 에너지 모두 낭비</li>
+            <li>인원 미달로 모임 자체가 무산되면 이미 소비한 시간은 회수 불가</li>
+            <li>당일 취소→재일정 반복 시 참여자 전원의 시간 비효율 누적</li>
+          </ul>
+        </article>
+        <article class="pain-card">
+          <div class="pain-head">
+            <div class="pain-icon">😮‍💨</div>
+            <div class="pain-stars" aria-label="강도 5점 만점에 4점">★★★★☆<small>강도</small></div>
+          </div>
+          <span class="pain-label">페인 포인트 ③</span>
+          <h3 class="pain-title">인간관계 피로감 (Relational Friction)</h3>
+          <p class="pain-quote">"뭐라고 하자니 분위기 깨지고, 안 하자니 나만 손해야."</p>
+          <ul class="pain-list">
+            <li>노쇼 발생 후 비용 청구·항의를 꺼려 침묵하면서 주최자·참여자 모두 관계 스트레스 축적</li>
+            <li>노쇼를 반복하는 특정 인물 때문에 모임 전체 분위기가 악화되는 사례 빈발</li>
+            <li>"그냥 내가 참지" 문화가 주최자의 소진(번아웃)을 유발하고 모임 해체로 이어짐</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ 경쟁사 비교 -->
+  <section class="section section-alt" id="compare">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">COMPARISON</span>
+        <h2 class="section-title">투표는 약속을 지켜주지 않습니다</h2>
+        <p class="section-desc">카카오톡 투표·참석 조사는 구속력이 전혀 없는 비공식 수단입니다. 노쇼제로는 소액 보증금이라는 경제적 약속 장치를 웹 링크 하나로 제공합니다.</p>
+      </div>
+      <p class="table-hint">← 좌우로 밀어서 전체 비교를 확인하세요 →</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="경쟁사 비교 표">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col" class="us">노쇼제로</th>
+              <th scope="col">카카오톡 투표</th>
+              <th scope="col">소모임 앱</th>
+              <th scope="col">당근 모임</th>
+              <th scope="col">더치트/정산앱</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">앱 설치 불필요</th><td class="us">✅ 웹 링크</td><td><span class="mark mark-y">✅</span></td><td><span class="mark mark-n">❌</span></td><td><span class="mark mark-n">❌</span></td><td><span class="mark mark-n">❌</span></td></tr>
+            <tr><th scope="row">소액 보증금 기능</th><td class="us">✅</td><td><span class="mark mark-n">❌</span></td><td><span class="mark mark-n">❌</span></td><td><span class="mark mark-n">❌</span></td><td><span class="mark mark-n">❌</span></td></tr>
+            <tr><th scope="row">노쇼 패널티 자동 분배</th><td class="us">✅</td><td><span class="mark mark-n">❌</span></td><td><span class="mark mark-n">❌</span></td><td><span class="mark mark-n">❌</span></td><td><span class="mark mark-n">❌</span></td></tr>
+            <tr><th scope="row">QR 현장 환급</th><td class="us">✅</td><td><span class="mark mark-n">❌</span></td><td><span class="mark mark-n">❌</span></td><td><span class="mark mark-n">❌</span></td><td><span class="mark mark-n">❌</span></td></tr>
+            <tr><th scope="row">카톡 단톡방 연동</th><td class="us">✅</td><td><span class="mark mark-y">✅</span></td><td><span class="mark mark-n">❌</span></td><td><span class="mark mark-n">❌</span></td><td><span class="mark mark-m">△</span></td></tr>
+            <tr><th scope="row">지인 모임 적합성</th><td class="us">✅ 높음</td><td><span class="mark mark-m">△ 중간</span></td><td><span class="mark mark-n">❌ 낮음</span></td><td><span class="mark mark-n">❌ 낮음</span></td><td><span class="mark mark-m">△ 중간</span></td></tr>
+            <tr><th scope="row">약속 구속력</th><td class="us">✅ 강함</td><td><span class="mark mark-n">❌ 없음</span></td><td><span class="mark mark-n">❌ 없음</span></td><td><span class="mark mark-n">❌ 없음</span></td><td><span class="mark mark-n">❌ 없음</span></td></tr>
+            <tr><th scope="row">사용 난이도</th><td class="us">✅ 매우 쉬움</td><td><span class="mark mark-y">✅ 쉬움</span></td><td><span class="mark mark-m">△ 보통</span></td><td><span class="mark mark-m">△ 보통</span></td><td><span class="mark mark-m">△ 보통</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="diff-grid">
+        <div class="diff-card"><b><span>01</span>Zero-Friction 참여 경험</b><p>앱 설치 없이 카톡 링크 하나로 3초 보증금 결제 완료. 참여 허들을 업계 최저 수준으로 낮춤.</p></div>
+        <div class="diff-card"><b><span>02</span>완전 자동화된 노쇼 패널티 정산</b><p>노쇼 발생 시 인간관계 마찰 없이 시스템이 자동으로 참석자에게 보증금을 N빵 환급.</p></div>
+        <div class="diff-card"><b><span>03</span>현장 QR 즉시 환급으로 신뢰 구조 완성</b><p>"내 돈이 어디 가는지 모른다"는 불신을 QR 현장 확인이라는 투명한 프로세스로 해결.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ 하단 CTA -->
+  <section class="cta-band">
+    <div class="container">
+      <div class="cta-box">
+        <h2>"다시는 스터디장 안 한다"는<br>말, 이제 그만.</h2>
+        <p>내가 직접 말 안 꺼내도 시스템이 자동으로 정산해 드려요.</p>
+        <div class="cta-actions">
+          <a href="create.html" class="btn btn-white btn-lg">지금 약속 만들기</a>
+          <a href="join.html" class="btn btn-ghost-white btn-lg">링크 받은 참여자예요</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div><strong>노쇼제로 (NoShowZero)</strong> · 단톡방에 링크 하나로 공유하는 약속 보증금 웹 서비스</div>
+    <nav class="footer-links" aria-label="바로가기">
+      <a href="create.html">모임 개설</a>
+      <a href="join.html">참여자 결제</a>
+      <a href="checkin.html">QR 체크인</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon" id="toast-icon">✅</span><span id="toast-msg"></span></div>
+<script src="js/main.js"></script>
+</body>
+</html>
